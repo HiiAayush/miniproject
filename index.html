@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sorting Visualizer</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h1>🎨 Sorting Visualizer</h1>
+
+        <div class="nav-links">
+            <button class="nav-link nav-btn" onclick="showPage('visualizerPage')">Visualizer</button>
+            <button class="nav-link nav-btn" onclick="showPage('practicePage')">Practice</button>
+            <button class="nav-link nav-btn" onclick="window.location.href='exercise.html'">Exercises</button>
+        </div>
+
+        <div class="user-info">
+            <span class="user-name">Welcome, <span id="userName"></span>!</span>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+    </nav>
+
+    <!-- VISUALIZER PAGE -->
+    <div id="visualizerPage" class="main-content">
+
+        <div class="controls">
+            <div class="algorithm-selector">
+                <button class="algo-btn active" data-algo="bubble">Bubble Sort</button>
+                <button class="algo-btn" data-algo="selection">Selection Sort</button>
+                <button class="algo-btn" data-algo="insertion">Insertion Sort</button>
+                <button class="algo-btn" data-algo="quick">Quick Sort</button>
+                <button class="algo-btn" data-algo="merge">Merge Sort</button>
+            </div>
+
+            <div class="control-buttons">
+                <button class="control-btn start-btn" id="startBtn">Start Sorting</button>
+                <button class="control-btn reset-btn" id="resetBtn">Reset</button>
+                <button class="control-btn generate-btn" id="generateBtn">Generate New Array</button>
+            </div>
+
+            <div class="slider-group">
+                <div class="slider-container">
+                    <label>Array Size: <span id="sizeValue">20</span></label>
+                    <input type="range" id="sizeSlider" min="5" max="100" value="20" />
+                </div>
+
+                <div class="slider-container">
+                    <label>Speed: <span id="speedValue">50</span> ms</label>
+                    <input type="range" id="speedSlider" min="10" max="500" value="50" />
+                </div>
+            </div>
+        </div>
+
+        <div id="visualization" class="visualization"></div>
+        <div id="status" class="status">Select an algorithm and press Start!</div>
+
+        <div class="algorithm-info">
+            <h3>📚 Algorithm Explanation</h3>
+            <div id="stepByStepExplanation" class="step-container">
+                <p style="color:#bbb">Start sorting to see explanation...</p>
+            </div>
+        </div>
+
+        <div class="statistics">
+            <h3>📊 Statistics</h3>
+
+            <div class="stat-grid">
+                <div class="stat-item">
+                    <div class="stat-label">Comparisons</div>
+                    <div id="comparisons" class="stat-value">0</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">Swaps</div>
+                    <div id="swaps" class="stat-value">0</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">Time Elapsed</div>
+                    <div id="timeElapsed" class="stat-value">0 ms</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">Algorithm</div>
+                    <div id="currentAlgo" class="stat-value">Bubble Sort</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRACTICE PAGE -->
+    <div id="practicePage" class="practice-wrapper">
+
+        <h2 class="center">🧪 Sorting Practice</h2>
+        <p class="center sub-text">Choose a sorting algorithm and go step-by-step</p>
+
+        <div class="practice-buttons">
+            <button class="btn sortBtn" data-sort="bubble">Bubble Sort</button>
+            <button class="btn sortBtn" data-sort="selection">Selection Sort</button>
+            <button class="btn sortBtn" data-sort="insertion">Insertion Sort</button>
+            <button class="btn sortBtn" data-sort="merge">Merge Sort</button>
+            <button class="btn sortBtn" data-sort="quick">Quick Sort</button>
+        </div>
+
+        <div id="practiceBars" class="practice-bars"></div>
+
+        <div class="practice-controls">
+            <button id="practiceGenerate" class="btn purple">New Set</button>
+            <button id="practiceNext" class="btn green">Next Step</button>
+            <button id="practiceReset" class="btn red">Reset</button>
+        </div>
+
+        <p id="practiceMsg" class="center message"></p>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

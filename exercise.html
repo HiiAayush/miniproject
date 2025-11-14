@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorting Exercise</title>
+
+<style>
+    body {
+        background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+        font-family: 'Segoe UI',sans-serif;
+        margin: 0;
+        color: white;
+    }
+
+    .navbar {
+        background: rgba(0,0,0,0.25);
+        padding: 14px 20px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+
+    .navbar button {
+        background:white;
+        color:#667eea;
+        border:none;
+        padding:8px 14px;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:600;
+    }
+
+    .container {
+        max-width:1000px;
+        margin:30px auto;
+        background:white;
+        padding:20px;
+        color:black;
+        border-radius:12px;
+    }
+
+    .bars {
+        display:flex;
+        justify-content:center;
+        align-items:flex-end;
+        gap:12px;
+        background:#0f1724;
+        padding:15px;
+        border-radius:12px;
+        min-height:180px;
+        overflow-x:auto;
+    }
+
+    .bar {
+        width:40px;
+        background:linear-gradient(to top,#00f2fe,#4facfe);
+        border-radius:10px 10px 0 0;
+        height:100px;
+        color:white;
+        font-weight:bold;
+        display:flex;
+        justify-content:center;
+        align-items:flex-end;
+        padding-bottom:6px;
+        text-align:center;
+        user-select:none;
+        cursor:grab;
+        transition:.2s;
+    }
+
+    .bar:active {
+        cursor:grabbing;
+        transform:scale(1.05);
+    }
+
+    .btn {
+        background:#667eea;
+        color:white;
+        border:none;
+        padding:10px 16px;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:700;
+        margin:5px;
+    }
+
+    .result {
+        margin-top:15px;
+        font-size:20px;
+        font-weight:bold;
+        padding:10px 16px;
+        border-radius:8px;
+        display:inline-block;
+    }
+
+    .correct { background:#e6fff0; color:#059669; }
+    .wrong { background:#ffe6e6; color:#b91c1c; }
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>🎯 Sorting Exercises</h2>
+    <button onclick="window.location.href='index.html'">Visualizer</button>
+</nav>
+
+<div class="container">
+    <h2>Practice Sorting (Drag the bars to sort!)</h2>
+    <p>Drag and reorder the bars manually, then click Submit.</p>
+
+    <div id="bars" class="bars"></div>
+
+    <div style="margin-top:15px;">
+        <button class="btn" onclick="checkAnswer()">Submit</button>
+        <button class="btn" onclick="generateExercise()">New Exercise</button>
+    </div>
+
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+    let originalArray = [];
+    let sortedArray = [];
+
+    function generateExercise() {
+        let size = Math.floor(Math.random() * 5) + 5; // 5–9 elements
+        originalArray = [];
+
+        for (let i = 0; i < size; i++) {
+            originalArray.push(Math.floor(Math.random() * 50) + 1);
+        }
+
+        sortedArray = [...originalArray].sort((a, b) => a - b);
+
+        displayBars(originalArray);
+        document.getElementById("result").innerHTML = "";
+    }
+
+    function displayBars(arr) {
+        const container = document.getElementById("bars");
+        container.innerHTML = "";
+
+        const max = Math.max(...arr);
+
+        arr.forEach((value, index) => {
+            const bar = document.createElement("div");
+            bar.className = "bar";
+            bar.style.height = `${(value / max) * 150 + 20}px`;
+            bar.textContent = value;
+            bar.draggable = true;
+            bar.setAttribute("data-index", index);
+
+            // Drag Events
+            bar.addEventListener("dragstart", dragStart);
+            bar.addEventListener("dragover", dragOver);
+            bar.addEventListener("drop", drop);
+            bar.addEventListener("dragend", dragEnd);
+
+            container.appendChild(bar);
+        });
+    }
+
+    let draggedIndex = null;
+
+    function dragStart(e) {
+        draggedIndex = +this.getAttribute("data-index");
+        this.style.opacity = "0.4";
+    }
+
+    function dragOver(e) {
+        e.preventDefault();
+    }
+
+    function drop(e) {
+        const targetIndex = +this.getAttribute("data-index");
+
+        let arr = [...originalArray];
+        const temp = arr[draggedIndex];
+        arr.splice(draggedIndex, 1);
+        arr.splice(targetIndex, 0, temp);
+
+        originalArray = arr;
+        displayBars(originalArray);
+    }
+
+    function dragEnd(e) {
+        this.style.opacity = "1";
+    }
+
+    function checkAnswer() {
+        const result = document.getElementById("result");
+
+        if (JSON.stringify(originalArray) === JSON.stringify(sortedArray)) {
+            result.textContent = "✅ Correct!";
+            result.className = "result correct";
+        } else {
+            result.textContent = "❌ Wrong!";
+            result.className = "result wrong";
+        }
+
+        // green/red bars
+        showColoredBars();
+    }
+
+    function showColoredBars() {
+        const bars = document.querySelectorAll(".bar");
+
+        bars.forEach((bar, i) => {
+            let val = originalArray[i];
+
+            if (val === sortedArray[i]) {
+                bar.style.background = "#2ecc71"; // green
+            } else {
+                bar.style.background = "#e74c3c"; // red
+            }
+        });
+    }
+
+    generateExercise();
+</script>
+
+</body>
+</html>
